@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 184 66% 63%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 184 99% 69%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 184 99% 69%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 184 66% 63%;
+    --radius: 0.5rem;
+
+    --vscode-bg: #ffffff;
+    --vscode-sidebar: #f5f5f5;
+    --vscode-activitybar: #000000;
+    --vscode-editor: #ffffff;
+    --vscode-panel: #f5f5f5;
+  }
+
+  .dark {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 5%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 184 66% 63%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 184 99% 69%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 184 99% 69%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 184 66% 63%;
+
+    --vscode-bg: #000000;
+    --vscode-sidebar: #0a0a0a;
+    --vscode-activitybar: #1a1a1a;
+    --vscode-editor: #000000;
+    --vscode-panel: #0a0a0a;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
