@@ -1,10 +1,11 @@
 import React from "react";
 import { X, Circle } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils.ts";
 
 export type EditorTab = {
   id: string;
   title: string;
+  menuId: string;
   isDirty?: boolean;
 };
 
@@ -22,14 +23,14 @@ export function EditorTabs({
   onTabClose,
 }: EditorTabsProps) {
   return (
-    <div className="h-9 bg-vscode-editor border-b border-border flex items-center overflow-x-auto">
+    <div className="h-9 bg-app-layout-editor border-b border-border flex items-center overflow-x-auto">
       {tabs.map((tab) => (
         <div
           key={tab.id}
           className={cn(
             "h-full flex items-center gap-2 px-3 border-r border-border cursor-pointer group",
             "hover:bg-accent transition-colors min-w-[120px] max-w-[200px]",
-            activeTab === tab.id && "bg-vscode-bg"
+            activeTab === tab.id && "bg-app-layout-bg"
           )}
           onClick={() => onTabClick(tab.id)}
         >

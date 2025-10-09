@@ -6,9 +6,9 @@ import {
   CheckCircle2,
   Circle,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils.ts";
+import { ScrollArea } from "@/components/ui/scroll-area.tsx";
+import { Input } from "@/components/ui/input.tsx";
 
 type GatewayCluster = {
   id: string;
@@ -111,7 +111,7 @@ export function GatewayClustersSidebar({ isCollapsed, onClusterSelect }: Gateway
   };
 
   return (
-    <div className="w-64 bg-vscode-sidebar border-r border-border flex flex-col">
+    <div className="w-64 bg-app-layout-sidebar border-r border-border flex flex-col">
       {/* Header */}
       <div className="h-9 flex items-center justify-between px-4 text-xs font-semibold text-muted-foreground border-b border-border">
         <span>GATEWAY CLUSTERS</span>
@@ -129,7 +129,7 @@ export function GatewayClustersSidebar({ isCollapsed, onClusterSelect }: Gateway
             placeholder="Search clusters..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="h-8 pl-8 bg-vscode-input border-vscode-input-border text-sm"
+            className="h-8 pl-8 bg-app-layout-input border-app-layout-input-border text-sm"
           />
         </div>
       </div>

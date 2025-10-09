@@ -5,7 +5,8 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 0 0% 0%;
+    /*--foreground: 0 0% 0%;*/
+    --foreground: 220 50% 20%; /* Koyu mavi yazı rengi */
     --card: 0 0% 100%;
     --card-foreground: 0 0% 0%;
     --popover: 0 0% 100%;
@@ -15,7 +16,8 @@
     --secondary: 184 99% 69%;
     --secondary-foreground: 0 0% 0%;
     --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 45%;
+    /*--muted-foreground: 0 0% 45%;*/
+    --muted-foreground: 220 30% 50%; /* Daha açık mavi ton */
     --accent: 184 99% 69%;
     --accent-foreground: 0 0% 0%;
     --destructive: 0 84.2% 60.2%;
@@ -25,16 +27,17 @@
     --ring: 184 66% 63%;
     --radius: 0.5rem;
 
-    --vscode-bg: #ffffff;
-    --vscode-sidebar: #f5f5f5;
-    --vscode-activitybar: #000000;
-    --vscode-editor: #ffffff;
-    --vscode-panel: #f5f5f5;
+    --app-layout-bg: #ffffff;
+    --app-layout-sidebar: #f5f5f5;
+    --app-layout-activitybar: rgba(0, 154, 189, 0.2);
+    --app-layout-editor: #ffffff;
+    --app-layout-panel: #f5f5f5;
   }
 
   .dark {
     --background: 0 0% 0%;
     --foreground: 0 0% 98%;
+
     --card: 0 0% 5%;
     --card-foreground: 0 0% 98%;
     --popover: 0 0% 5%;
@@ -53,11 +56,11 @@
     --input: 0 0% 20%;
     --ring: 184 66% 63%;
 
-    --vscode-bg: #000000;
-    --vscode-sidebar: #0a0a0a;
-    --vscode-activitybar: #1a1a1a;
-    --vscode-editor: #000000;
-    --vscode-panel: #0a0a0a;
+    --app-layout-bg: #000000;
+    --app-layout-sidebar: #0a0a0a;
+    --app-layout-activitybar: #1a1a1a;
+    --app-layout-editor: #000000;
+    --app-layout-panel: #0a0a0a;
   }
 }
 

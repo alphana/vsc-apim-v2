@@ -21,11 +21,11 @@ export function InlineCommandPalette() {
       const matchLabel = cmd.label.toLowerCase().includes(searchLower);
       const matchDescription = cmd.description?.toLowerCase().includes(searchLower);
       const matchKeywords = cmd.keywords?.some((k) =>
-        k.toLowerCase().includes(searchLower)
+          k.toLowerCase().includes(searchLower)
       );
       const matchCategory = categoryLabels[cmd.category]
-        .toLowerCase()
-        .includes(searchLower);
+          .toLowerCase()
+          .includes(searchLower);
 
       return matchLabel || matchDescription || matchKeywords || matchCategory;
     });
@@ -77,8 +77,8 @@ export function InlineCommandPalette() {
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (
-        containerRef.current &&
-        !containerRef.current.contains(e.target as Node)
+          containerRef.current &&
+          !containerRef.current.contains(e.target as Node)
       ) {
         setIsExpanded(false);
         setSearch("");
@@ -96,7 +96,7 @@ export function InlineCommandPalette() {
     if (e.key === "ArrowDown") {
       e.preventDefault();
       setSelectedIndex((prev) =>
-        prev < filteredCommands.length - 1 ? prev + 1 : prev
+          prev < filteredCommands.length - 1 ? prev + 1 : prev
       );
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
@@ -119,100 +119,101 @@ export function InlineCommandPalette() {
   let currentIndex = 0;
 
   return (
-    <div ref={containerRef} className="relative">
-      <div
-        className={cn(
-          "flex items-center gap-2 bg-white/10 rounded transition-all duration-200",
-          isExpanded ? "w-[600px]" : "w-[400px]",
-          "hover:bg-white/15"
-        )}
-      >
-        <div className="flex items-center gap-2 px-3 py-1 flex-1">
-          <Search className="h-3.5 w-3.5 text-white/60" />
-          <Input
-            ref={inputRef}
-            value={search}
-            onChange={(e) => {
-              setSearch(e.target.value);
-              if (!isExpanded) setIsExpanded(true);
-            }}
-            onFocus={() => setIsExpanded(true)}
-            onKeyDown={handleKeyDown}
-            placeholder="Search commands... (Ctrl+K)"
-            className="border-0 focus-visible:ring-0 shadow-none h-6 px-0 bg-transparent text-white placeholder:text-white/60 text-sm"
-          />
-          {!isExpanded && (
-            <kbd className="pointer-events-none hidden h-5 select-none items-center gap-1 rounded border border-white/20 bg-white/10 px-1.5 font-mono text-[10px] font-medium text-white/60 sm:flex">
-              ⌘K
-            </kbd>
-          )}
-        </div>
-      </div>
-
-      {isExpanded && search && filteredCommands.length > 0 && (
-        <div className="absolute top-full left-0 right-0 mt-1 bg-background border border-border rounded-lg shadow-2xl z-50 overflow-hidden">
-          <ScrollArea className="max-h-[400px]">
-            <div className="py-2">
-              {filteredCommands.length === 0 ? (
-                <div className="py-8 text-center text-sm text-muted-foreground">
-                  No commands found
-                </div>
-              ) : (
-                groupedCommands.map(([category, commands]) => {
-                  const categoryCommands = commands.map((cmd, idx) => {
-                    const globalIndex = currentIndex++;
-                    return (
-                      <CommandItem
-                        key={cmd.id}
-                        command={cmd}
-                        isSelected={globalIndex === selectedIndex}
-                        onSelect={() => executeCommand(cmd)}
-                        onHover={() => setSelectedIndex(globalIndex)}
-                      />
-                    );
-                  });
-
-                  return (
-                    <div key={category} className="mb-2">
-                      <div className="px-4 py-2 text-xs font-semibold text-muted-foreground">
-                        {categoryLabels[category as CommandCategory]}
-                      </div>
-                      {categoryCommands}
-                    </div>
-                  );
-                })
-              )}
-            </div>
-          </ScrollArea>
-
-          <div className="border-t px-4 py-2 text-xs text-muted-foreground flex items-center justify-between bg-muted/50">
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-1">
-                <kbd className="pointer-events-none h-5 select-none items-center gap-1 rounded border bg-background px-1.5 font-mono text-[10px] font-medium opacity-100 inline-flex">
-                  ↑↓
+      <div ref={containerRef} className="relative">
+        <div
+            className={cn(
+                "flex items-center gap-2 bg-background dark:bg-background rounded transition-all duration-200 border border-border",
+                isExpanded ? "w-[600px]" : "w-[400px]",
+                "hover:bg-accent/50 dark:hover:bg-accent/50"
+            )}
+        >
+          <div className="flex items-center gap-2 px-3 py-1 flex-1">
+            <Search className="h-3.5 w-3.5 text-muted-foreground dark:text-muted-foreground" />
+            <Input
+                ref={inputRef}
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  if (!isExpanded) setIsExpanded(true);
+                }}
+                onFocus={() => setIsExpanded(true)}
+                onKeyDown={handleKeyDown}
+                placeholder="Search commands... (Ctrl+K)"
+                className="border-0 focus-visible:ring-0 shadow-none h-6 px-0 bg-transparent text-foreground dark:text-foreground placeholder:text-muted-foreground dark:placeholder:text-muted-foreground text-sm"
+            />
+            {!isExpanded && (
+                <kbd className="pointer-events-none hidden h-5 select-none items-center gap-1 rounded border border-border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground dark:text-muted-foreground sm:flex">
+                  ⌘K
                 </kbd>
-                <span>Navigate</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <kbd className="pointer-events-none h-5 select-none items-center gap-1 rounded border bg-background px-1.5 font-mono text-[10px] font-medium opacity-100 inline-flex">
-                  ↵
-                </kbd>
-                <span>Select</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <kbd className="pointer-events-none h-5 select-none items-center gap-1 rounded border bg-background px-1.5 font-mono text-[10px] font-medium opacity-100 inline-flex">
-                  ESC
-                </kbd>
-                <span>Close</span>
-              </div>
-            </div>
-            <div className="text-muted-foreground">
-              {filteredCommands.length} commands
-            </div>
+            )}
           </div>
         </div>
-      )}
-    </div>
+
+        {isExpanded && search && filteredCommands.length > 0 && (
+            <div className="absolute top-full left-0 right-0 mt-1 bg-background dark:bg-background border border-border rounded-lg shadow-2xl z-50 overflow-hidden">
+              <ScrollArea className="max-h-[400px]">
+                <div className="py-2">
+                  {filteredCommands.length === 0 ? (
+                      <div className="py-8 text-center text-sm text-muted-foreground dark:text-muted-foreground">
+                        No commands found
+                      </div>
+                  ) : (
+                      groupedCommands.map(([category, commands]) => {
+                        const categoryCommands = commands.map((cmd, idx) => {
+                          const globalIndex = currentIndex++;
+                          console.debug(idx);
+                          return (
+                              <CommandItem
+                                  key={cmd.id}
+                                  command={cmd}
+                                  isSelected={globalIndex === selectedIndex}
+                                  onSelect={() => executeCommand(cmd)}
+                                  onHover={() => setSelectedIndex(globalIndex)}
+                              />
+                          );
+                        });
+
+                        return (
+                            <div key={category} className="mb-2">
+                              <div className="px-4 py-2 text-xs font-semibold text-muted-foreground dark:text-muted-foreground">
+                                {categoryLabels[category as CommandCategory]}
+                              </div>
+                              {categoryCommands}
+                            </div>
+                        );
+                      })
+                  )}
+                </div>
+              </ScrollArea>
+
+              <div className="border-t px-4 py-2 text-xs text-muted-foreground dark:text-muted-foreground flex items-center justify-between bg-muted dark:bg-muted">
+                <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-1">
+                    <kbd className="pointer-events-none h-5 select-none items-center gap-1 rounded border border-border bg-background dark:bg-background px-1.5 font-mono text-[10px] font-medium text-muted-foreground dark:text-muted-foreground inline-flex">
+                      ↑↓
+                    </kbd>
+                    <span className="text-foreground dark:text-foreground">Navigate</span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <kbd className="pointer-events-none h-5 select-none items-center gap-1 rounded border border-border bg-background dark:bg-background px-1.5 font-mono text-[10px] font-medium text-muted-foreground dark:text-muted-foreground inline-flex">
+                      ↵
+                    </kbd>
+                    <span className="text-foreground dark:text-foreground">Select</span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <kbd className="pointer-events-none h-5 select-none items-center gap-1 rounded border border-border bg-background dark:bg-background px-1.5 font-mono text-[10px] font-medium text-muted-foreground dark:text-muted-foreground inline-flex">
+                      ESC
+                    </kbd>
+                    <span className="text-foreground dark:text-foreground">Close</span>
+                  </div>
+                </div>
+                <div className="text-muted-foreground dark:text-muted-foreground">
+                  {filteredCommands.length} commands
+                </div>
+              </div>
+            </div>
+        )}
+      </div>
   );
 }
 
@@ -224,38 +225,40 @@ type CommandItemProps = {
 };
 
 function CommandItem({
-  command,
-  isSelected,
-  onSelect,
-  onHover,
-}: CommandItemProps) {
+                       command,
+                       isSelected,
+                       onSelect,
+                       onHover,
+                     }: CommandItemProps) {
   const Icon = command.icon;
 
   return (
-    <button
-      onClick={onSelect}
-      onMouseEnter={onHover}
-      className={cn(
-        "w-full flex items-center gap-3 px-4 py-2.5 text-left transition-colors",
-        "hover:bg-accent",
-        isSelected && "bg-accent"
-      )}
-    >
-      {Icon && <Icon className="h-4 w-4 text-muted-foreground flex-shrink-0" />}
-      <div className="flex-1 min-w-0">
-        <div className="font-medium text-sm">{command.label}</div>
-        {command.description && (
-          <div className="text-xs text-muted-foreground truncate">
-            {command.description}
+      <button
+          onClick={onSelect}
+          onMouseEnter={onHover}
+          className={cn(
+              "w-full flex items-center gap-3 px-4 py-2.5 text-left transition-colors",
+              "hover:bg-accent dark:hover:bg-accent",
+              isSelected && "bg-accent dark:bg-accent"
+          )}
+      >
+        {Icon && <Icon className="h-4 w-4 text-muted-foreground dark:text-muted-foreground flex-shrink-0" />}
+        <div className="flex-1 min-w-0">
+          <div className="font-medium text-sm text-foreground dark:text-foreground">
+            {command.label}
           </div>
+          {command.description && (
+              <div className="text-xs text-muted-foreground dark:text-muted-foreground truncate">
+                {command.description}
+              </div>
+          )}
+        </div>
+        {command.shortcut && (
+            <kbd className="hidden sm:inline-flex h-5 select-none items-center gap-1 rounded border border-border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground dark:text-muted-foreground flex-shrink-0">
+              {command.shortcut}
+            </kbd>
         )}
-      </div>
-      {command.shortcut && (
-        <kbd className="hidden sm:inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground flex-shrink-0">
-          {command.shortcut}
-        </kbd>
-      )}
-      {isSelected && <ChevronRight className="h-4 w-4 text-muted-foreground flex-shrink-0" />}
-    </button>
+        {isSelected && <ChevronRight className="h-4 w-4 text-muted-foreground dark:text-muted-foreground flex-shrink-0" />}
+      </button>
   );
 }

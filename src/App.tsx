@@ -1,10 +1,9 @@
-import { VSCodeLayout } from "@/components/vscode-layout";
+import {AppLayout} from "@/views/app-layout";
+
 
 function App() {
   return (
-    <VSCodeLayout>
-      
-    </VSCodeLayout>
+    <AppLayout/>
   );
 }
 

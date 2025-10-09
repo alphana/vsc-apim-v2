@@ -21,8 +21,8 @@ import {
   Database,
   Globe,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { cn } from "@/lib/utils.ts";
+import { ScrollArea } from "@/components/ui/scroll-area.tsx";
 import { PolarTreeView } from "@/components/deployment-topology";
 
 type DeploymentStatus = "running" | "stopped" | "error" | "pending";
@@ -243,9 +243,9 @@ export function DeploymentDetailView({ deployment, onBack }: DeploymentDetailVie
   };
 
   return (
-    <div className="h-full flex flex-col bg-vscode-editor">
+    <div className="h-full flex flex-col bg-app-layout-editor">
       {/* Header */}
-      <div className="border-b border-border bg-vscode-sidebar">
+      <div className="border-b border-border bg-app-layout-sidebar">
         <div className="px-6 py-4">
           <div className="flex items-center gap-3 mb-4">
             <button
@@ -338,10 +338,10 @@ export function DeploymentDetailView({ deployment, onBack }: DeploymentDetailVie
               {/* Topology Visualization */}
               <div>
                 <h2 className="text-lg font-semibold mb-4">Deployment Topology</h2>
-                <div className="bg-vscode-sidebar border border-border rounded-lg overflow-hidden" style={{ height: '500px' }}>
+                <div className="bg-app-layout-sidebar border border-border rounded-lg overflow-hidden" style={{ height: '500px' }}>
                   <PolarTreeView
-                    data={mockTopologyData}
-                    width={1200}
+                    data={mockTopologyData.children[0]}
+                    width={1400}
                     height={500}
                     hoveredNode={hoveredNode}
                     setHoveredNode={setHoveredNode}
@@ -353,7 +353,7 @@ export function DeploymentDetailView({ deployment, onBack }: DeploymentDetailVie
               <div>
                 <h2 className="text-lg font-semibold mb-4">Deployment Information</h2>
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-vscode-sidebar border border-border rounded-lg p-4 space-y-3">
+                  <div className="bg-app-layout-sidebar border border-border rounded-lg p-4 space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-sm text-muted-foreground">Image</span>
                       <span className="text-sm font-medium">api-gateway:{deployment.version}</span>
@@ -372,7 +372,7 @@ export function DeploymentDetailView({ deployment, onBack }: DeploymentDetailVie
                     </div>
                   </div>
 
-                  <div className="bg-vscode-sidebar border border-border rounded-lg p-4 space-y-3">
+                  <div className="bg-app-layout-sidebar border border-border rounded-lg p-4 space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-sm text-muted-foreground">Service Port</span>
                       <span className="text-sm font-medium">8080</span>
@@ -411,7 +411,7 @@ export function DeploymentDetailView({ deployment, onBack }: DeploymentDetailVie
                   {mockPods.slice(0, 3).map((pod) => (
                     <div
                       key={pod.id}
-                      className="bg-vscode-sidebar border border-border rounded-lg p-3 flex items-center gap-4"
+                      className="bg-app-layout-sidebar border border-border rounded-lg p-3 flex items-center gap-4"
                     >
                       <Circle className={cn("h-2 w-2 fill-current flex-shrink-0", getStatusColor(pod.status))} />
                       <div className="flex-1 min-w-0">
@@ -441,7 +441,7 @@ export function DeploymentDetailView({ deployment, onBack }: DeploymentDetailVie
               {mockPods.map((pod) => (
                 <div
                   key={pod.id}
-                  className="bg-vscode-sidebar border border-border rounded-lg p-4"
+                  className="bg-app-layout-sidebar border border-border rounded-lg p-4"
                 >
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-start gap-3">
@@ -496,7 +496,7 @@ export function DeploymentDetailView({ deployment, onBack }: DeploymentDetailVie
                 {mockEvents.map((event) => (
                   <div
                     key={event.id}
-                    className="bg-vscode-sidebar border border-border rounded-lg p-4 flex gap-3"
+                    className="bg-app-layout-sidebar border border-border rounded-lg p-4 flex gap-3"
                   >
                     {getEventIcon(event.type)}
                     <div className="flex-1">
@@ -517,7 +517,7 @@ export function DeploymentDetailView({ deployment, onBack }: DeploymentDetailVie
             <div className="space-y-6">
               <div>
                 <h2 className="text-lg font-semibold mb-4">Environment Variables</h2>
-                <div className="bg-vscode-sidebar border border-border rounded-lg">
+                <div className="bg-app-layout-sidebar border border-border rounded-lg">
                   <div className="font-mono text-sm p-4 space-y-2">
                     <div className="flex items-center gap-4">
                       <span className="text-muted-foreground w-48">NODE_ENV</span>
@@ -542,7 +542,7 @@ export function DeploymentDetailView({ deployment, onBack }: DeploymentDetailVie
               <div>
                 <h2 className="text-lg font-semibold mb-4">Resource Limits</h2>
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-vscode-sidebar border border-border rounded-lg p-4 space-y-3">
+                  <div className="bg-app-layout-sidebar border border-border rounded-lg p-4 space-y-3">
                     <h3 className="text-sm font-medium">Requests</h3>
                     <div className="space-y-2 text-sm">
                       <div className="flex items-center justify-between">
@@ -555,7 +555,7 @@ export function DeploymentDetailView({ deployment, onBack }: DeploymentDetailVie
                       </div>
                     </div>
                   </div>
-                  <div className="bg-vscode-sidebar border border-border rounded-lg p-4 space-y-3">
+                  <div className="bg-app-layout-sidebar border border-border rounded-lg p-4 space-y-3">
                     <h3 className="text-sm font-medium">Limits</h3>
                     <div className="space-y-2 text-sm">
                       <div className="flex items-center justify-between">

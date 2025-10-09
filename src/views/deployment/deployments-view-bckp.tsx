@@ -17,16 +17,16 @@ import {
   HardDrive,
   Network,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils.ts";
+import { ScrollArea } from "@/components/ui/scroll-area.tsx";
+import { Input } from "@/components/ui/input.tsx";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "@/components/ui/dropdown-menu.tsx";
 
 type DeploymentStatus = "running" | "stopped" | "error" | "pending";
 
@@ -184,9 +184,9 @@ export function DeploymentsView({ clusterName, onDeploymentSelect }: Deployments
   };
 
   return (
-    <div className="h-full flex flex-col bg-vscode-editor">
+    <div className="h-full flex flex-col bg-app-layout-editor">
       {/* Header */}
-      <div className="border-b border-border bg-vscode-sidebar">
+      <div className="border-b border-border bg-app-layout-sidebar">
         <div className="px-6 py-4">
           <div className="flex items-center justify-between mb-4">
             <div>
@@ -288,7 +288,7 @@ export function DeploymentsView({ clusterName, onDeploymentSelect }: Deployments
               placeholder="Search deployments..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-9 bg-vscode-input border-vscode-input-border"
+              className="pl-9 bg-app-layout-input border-app-layout-input-border"
             />
           </div>
           <button className="px-3 py-2 text-sm border border-border rounded hover:bg-accent/50 transition-colors flex items-center gap-2">
@@ -305,7 +305,7 @@ export function DeploymentsView({ clusterName, onDeploymentSelect }: Deployments
             {filteredDeployments.map((deployment) => (
               <div
                 key={deployment.id}
-                className="bg-vscode-sidebar border border-border rounded-lg p-4 hover:border-primary/50 transition-colors cursor-pointer"
+                className="bg-app-layout-sidebar border border-border rounded-lg p-4 hover:border-primary/50 transition-colors cursor-pointer"
                 onClick={() => onDeploymentSelect(deployment)}
               >
                 <div className="flex items-start justify-between mb-3">
